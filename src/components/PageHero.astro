@@ -2,6 +2,7 @@
 /**
  * Gradient page header (same palette as the home hero, shorter).
  * Use with <BaseLayout navVariant="dark"> so the nav sits on top in white.
+ * `stacked` puts `muted` on its own line and keeps `title` on a single line below it.
  * `overlap` leaves extra room at the bottom for a card to ride up over the fade.
  */
 interface Props {
@@ -10,15 +11,16 @@ interface Props {
   muted?: string;
   lead?: string;
   overlap?: boolean;
+  stacked?: boolean;
 }
-const { eyebrow, title, muted, lead, overlap = false } = Astro.props;
+const { eyebrow, title, muted, lead, overlap = false, stacked = false } = Astro.props;
 ---
 
 <section class:list={["page-hero", overlap && "overlap"]}>
   <div class="container inner">
     <slot name="top" />
     {eyebrow && <p class="ph-eyebrow">{eyebrow}</p>}
-    <h1>
+    <h1 class:list={[stacked && "stacked"]}>
       {muted && <span class="ph-muted">{muted} </span>}
       {title}
     </h1>
@@ -67,6 +69,17 @@ const { eyebrow, title, muted, lead, overlap = false } = Astro.props;
     line-height: 1.04;
     letter-spacing: -0.045em;
     max-width: 18ch;
+  }
+
+  /* Shrinks with the viewport so the title always fits on one line */
+  h1.stacked {
+    font-size: min(clamp(38px, 5.4vw, 64px), calc((100vw - 40px) / 14.6));
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  .stacked .ph-muted {
+    display: block;
   }
 
   .ph-muted {

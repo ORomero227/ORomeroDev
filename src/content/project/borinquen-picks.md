@@ -2,6 +2,8 @@
 title: Borinquen Picks
 publishDate: 2025-02-16 00:00:00
 featured: true
+tagline: "An Android guide to the best places to visit and eat in Puerto Rico."
+cover: /assets/project_images/borinquenPicks_image_2.webp
 order: 3
 projectType: Mobile App
 img: /assets/BorinquenPicksLogo.webp

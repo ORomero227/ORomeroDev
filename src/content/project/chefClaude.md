@@ -2,6 +2,8 @@
 title: Chef Claude
 publishDate: 2024-03-03 00:00:00
 featured: true
+tagline: "Tell it what's in your kitchen and it writes you a recipe."
+cover: /assets/project_images/chef_claude_image_1.webp
 order: 1
 projectType: Web App
 img: /assets/ChefClaude.webp
@@ -14,6 +16,9 @@ description: |
   Developed a web application to generate AI-powered recipe suggestions based on at least four user-provided ingredients.
 images:
   - url: /assets/ChefClaude.webp
+  - url: /assets/project_images/chef_claude_image_1.webp
+  - url: /assets/project_images/chef_claude_image_2.webp
+  - url: /assets/project_images/chef_claude_image_3.webp
 tags:
   - Developer
 technologies: ["TypeScript", "React", "Tailwind CSS", "Vercel"]

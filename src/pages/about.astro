@@ -5,13 +5,14 @@ import PageHero from "../components/PageHero.astro";
 import { profile, experience, education, skills } from "../data/profile";
 ---
 
-<BaseLayout title="About — Oscar Romero" description="About Oscar Romero, full-stack developer in Puerto Rico." navVariant="dark">
+<BaseLayout title="About — Oscar Romero" description="About Oscar Romero, software engineer in Puerto Rico." navVariant="dark">
   <main>
     <PageHero
       eyebrow="About"
       muted="Hi, I'm Oscar."
       title={`${profile.role} in ${profile.location}.`}
       lead={profile.summary}
+      stacked
     >
       <div class="actions">
         <a href={`mailto:${profile.email}`} class="hbtn hbtn-solid">Contact me</a>
@@ -19,6 +20,13 @@ import { profile, experience, education, skills } from "../data/profile";
         <a href={profile.linkedin} target="_blank" rel="noopener" class="hbtn hbtn-soft">LinkedIn</a>
       </div>
     </PageHero>
+
+    <section class="container block">
+      <div class="block-head">
+        <h2>How I got here</h2>
+      </div>
+      <p class="story">{profile.story}</p>
+    </section>
 
     <section class="container block">
       <div class="block-head">
@@ -116,6 +124,14 @@ import { profile, experience, education, skills } from "../data/profile";
   .block-head h2 {
     font-size: 22px;
     margin-bottom: 16px;
+  }
+
+  .story {
+    margin: 0;
+    max-width: 65ch;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink-2);
   }
 
   .table {

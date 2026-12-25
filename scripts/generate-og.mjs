@@ -19,7 +19,7 @@ const svg = `
   <rect width="${W}" height="${H}" fill="url(#bg)"/>
   <g font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#fff">
     <text x="88" y="318" font-size="96" font-weight="600" letter-spacing="-3">Oscar Romero</text>
-    <text x="90" y="392" font-size="38" font-weight="400" fill-opacity="0.85">Full-Stack Developer · Puerto Rico</text>
+    <text x="90" y="392" font-size="38" font-weight="400" fill-opacity="0.85">Software Engineer · Puerto Rico</text>
   </g>
   <text x="90" y="560" font-family="'JetBrains Mono', Menlo, monospace" font-size="22" fill="#fff" fill-opacity="0.6">oromerodev.netlify.app</text>
 </svg>`;

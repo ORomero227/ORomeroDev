@@ -2,6 +2,8 @@
 title: TimeTunes
 publishDate: 2020-12-01 00:00:00
 featured: true
+tagline: "Pick any date and get that week's Billboard hits as a Spotify playlist."
+cover: /assets/project_images/timetunes_image_1.webp
 order: 2
 projectType: Web App
 img: /assets/TimeTunesLogo.webp

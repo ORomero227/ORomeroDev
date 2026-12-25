@@ -1,14 +1,16 @@
 export const profile = {
   name: "Oscar Romero Barbosa",
   shortName: "Oscar Romero",
-  role: "Full-Stack Developer",
+  role: "Software Engineer",
   location: "Puerto Rico",
   email: "oromero2812@outlook.com",
   github: "https://github.com/ORomero227",
   linkedin: "https://www.linkedin.com/in/oscar-romero-barbosa/",
   cv: "/CV-OscarRomero.pdf",
   summary:
-    "I build digital products that make a real impact — across web, mobile and backend. I care about clean, scalable and maintainable code, follow best practices, and keep learning what's next.",
+    "I like taking products from idea to production, across web, mobile and backend. By day I work on banking software; on my own I build things like TimeTunes, which turns any date into a playlist.",
+  story:
+    "I got into programming almost by accident. I wanted to study something closer to hardware, but my first programming logic class hooked me: I realized I could use technology to bring my creativity to life. Outside of work, you'll usually find me doing the same thing: programming.",
 };
 
 export const experience = [
@@ -19,13 +21,11 @@ export const experience = [
     start: "Jul 2025",
     end: "Present",
     current: true,
+    summary: "I work on banking software end to end: a React Native mobile app, a customer web portal, an Angular back-office and the Java/Spring Boot backend behind them. I also handle deployments.",
     highlights: [
-      "Built the customer web banking portal and the API layer to the Fineract core (Laravel, React).",
-      "Engineered a React Native (Expo) mobile banking app with biometric/PIN MFA and PCI DSS card handling.",
-      "Built the Angular back-office and customized the multi-tenant Fineract core (Java, Spring Boot).",
-      "Developed a payroll platform (Laravel, React) with a companion React Native app.",
-      "Develop and maintain a rebate management system for supermarket chains (React, Node.js, AWS).",
-      "Own deployments for the core and all client apps across environments (Linux, Nginx, PM2, AWS).",
+      "Lead developer of a digital banking platform: mobile app, back-office and core.",
+      "Built the React Native mobile app end to end, and the card, check and transfer features in the Java/Spring Boot core.",
+      "Also built a customer web portal, payroll and rebate management products, and own their deployments.",
     ],
   },
   {
@@ -35,8 +35,7 @@ export const experience = [
     end: "Sep 2024",
     current: false,
     highlights: [
-      "Worked on a C# desktop app with SQL Server to support business operations.",
-      "Provided support and minor enhancements for internal systems built on Odoo ERP.",
+      "Built features for a C# desktop app with SQL Server and supported internal systems on Odoo ERP.",
     ],
   },
   {
@@ -47,7 +46,6 @@ export const experience = [
     current: false,
     highlights: [
       "Redesigned UI/UX for Laravel-based web apps, improving usability, responsiveness, performance and accessibility.",
-      "Collaborated with a team using Bitbucket for version control and workflow management.",
     ],
   },
   {
@@ -92,14 +90,11 @@ export const education = [
 ];
 
 export const skills = [
-  { category: "Languages", items: ["TypeScript", "Java", "PHP", "SQL"] },
-  { category: "Front-end", items: ["React", "Angular", "Astro", "Tailwind"] },
-  { category: "Back-end", items: ["Node.js", "Express", "Laravel", "Spring Boot"] },
-  { category: "Mobile", items: ["Android SDK", "Jetpack Compose", "React Native"] },
-  { category: "Databases", items: ["PostgreSQL", "SQL Server", "MySQL", "Redis", "Firebase"] },
-  { category: "Cloud & DevOps", items: ["AWS", "Docker", "Nginx", "PM2"] },
-  { category: "Tools", items: ["Git", "GitHub", "GitLab", "Postman", "Claude Code"] },
-  { category: "Environment", items: ["macOS", "Cursor", "Terminal"] },
+  { category: "Languages", items: ["Java", "TypeScript", "PHP", "SQL"] },
+  { category: "Backend", items: ["Spring Boot", "Node.js", "Express", "Laravel", "REST APIs"] },
+  { category: "Frontend", items: ["React", "Angular", "Astro", "Tailwind"] },
+  { category: "Mobile", items: ["React Native (Expo)", "Android (Kotlin)"] },
+  { category: "Data & Cloud", items: ["PostgreSQL", "SQL Server", "MySQL", "Redis", "AWS", "Docker", "Nginx", "Linux"] },
 ];
 
 /** Formats a date like "March 3, 2024" */

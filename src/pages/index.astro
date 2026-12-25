@@ -1,10 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ProjectRow from "../components/ProjectRow.astro";
 import SignCTA from "../components/SignCTA.astro";
 import FeatureCard from "../components/FeatureCard.astro";
-import { profile, experience, skills } from "../data/profile";
+import { profile, experience, skills, projectStatus } from "../data/profile";
 
 const projects = (await getCollection("project", (p) => p.data.featured))
   .sort((a, b) => (a.data.order ?? Infinity) - (b.data.order ?? Infinity))
@@ -20,11 +19,11 @@ const current = experience.find((x) => x.current) ?? experience[0];
 const snippets = [
   { text: "git push origin main", x: 1, y: 13, type: false },
   { text: "SELECT * FROM projects\nWHERE status = 'live';", x: 2, y: 27, type: true },
-  { text: "npm run build", x: -1, y: 37, type: false },
-  { text: "val picks = viewModel\n  .recommendations", x: 8, y: 55, type: false },
-  { text: "dotnet ef database update", x: 4, y: 63, type: false },
+  { text: "npm run build", x: 1, y: 37, type: false },
+  { text: "val picks = viewModel\n  .recommendations", x: 5, y: 55, type: false },
+  { text: "dotnet ef database update", x: 3, y: 63, type: false },
   { text: "Deployed to production.\nAll checks passed.", x: 78, y: 9, type: false },
-  { text: "Which tests are failing?", x: 90, y: 25, type: true },
+  { text: "Which tests are failing?", x: 87, y: 25, type: true },
   { text: "app.run(debug=False)", x: 84, y: 42, type: false },
   { text: "Make the API respond\nunder 200ms.", x: 89, y: 75, type: false },
 ];
@@ -70,15 +69,31 @@ const snippets = [
     <div class="container features">
       <FeatureCard
         id="work"
-        title="Selected work"
-        description="Web, mobile, desktop and automation projects — each one shipped end to end."
+        title="Personal projects"
+        description="Projects I built while learning, before my current job."
       >
         <div class="pane-bar">
           <span>Featured projects</span>
           <a href="/project/" class="all-link">Browse all projects →</a>
         </div>
-        <ul class="rows">
-          {projects.map((p) => <ProjectRow project={p} />)}
+        <ul class="work">
+          {
+            projects.map(({ id, data }) => {
+              const status = projectStatus(data);
+              return (
+                <li>
+                  <a href={`/project/${id}/`} class="work-link">
+                    <img src={data.cover ?? data.img} alt="" width="640" height="360" loading="lazy" />
+                    <div class="work-text">
+                      <h3>{data.title}</h3>
+                      <p>{data.tagline ?? data.description}</p>
+                      <span class:list={["pill", status.tone]}>{status.label}</span>
+                    </div>
+                  </a>
+                </li>
+              );
+            })
+          }
         </ul>
       </FeatureCard>
 
@@ -87,9 +102,7 @@ const snippets = [
         description={`${current.role} at ${current.company} since ${current.start}.`}
       >
         <div class="now">
-          <ul class="now-list">
-            {current.highlights.slice(0, 4).map((h) => <li>{h}</li>)}
-          </ul>
+          <p class="now-text">{current.summary}</p>
           <a href="/about/" class="all-link">Full experience &amp; education →</a>
         </div>
       </FeatureCard>
@@ -177,7 +190,9 @@ const snippets = [
   }
 
   .headline {
-    font-size: clamp(36px, 4.6vw, 60px);
+    /* Shrinks with the viewport so the role always fits on one line */
+    font-size: min(clamp(36px, 4.6vw, 60px), calc((100vw - 40px) / 14.6));
+    white-space: nowrap;
     line-height: 1.04;
     letter-spacing: -0.045em;
     font-weight: 500;
@@ -278,7 +293,8 @@ const snippets = [
     }
   }
 
-  @media (min-width: 1100px) {
+  /* Only where the gutters are wide enough to clear the headline and buttons */
+  @media (min-width: 1400px) {
     .snippets {
       display: block;
     }
@@ -333,10 +349,53 @@ const snippets = [
     text-underline-offset: 3px;
   }
 
-  .rows {
+  .work {
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  .work li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .work-link {
+    display: grid;
+    gap: 18px;
+    padding: 24px;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+
+  .work-link:hover {
+    background: var(--surface);
+  }
+
+  .work-link img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .work-text {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+    align-content: center;
+  }
+
+  .work-text h3 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .work-text p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 42ch;
   }
 
   .now {
@@ -346,18 +405,11 @@ const snippets = [
     justify-items: start;
   }
 
-  .now-list {
+  .now-text {
     margin: 0;
-    padding-left: 18px;
-    display: grid;
-    gap: 8px;
     color: var(--ink-2);
-    font-size: 15px;
-    line-height: 1.55;
-  }
-
-  .now-list li::marker {
-    color: var(--faint);
+    font-size: 16px;
+    max-width: 60ch;
   }
 
   .srow {
@@ -383,6 +435,17 @@ const snippets = [
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+  }
+
+  @media (min-width: 720px) {
+    .work-link {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 36px;
+      padding: 28px 44px;
+    }
+    .pane-bar {
+      padding: 0 44px;
+    }
   }
 
   @media (min-width: 860px) {

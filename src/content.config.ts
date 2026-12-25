@@ -9,6 +9,9 @@ export const collections = {
       title: z.string(),
       description: z.string(),
       shortDescription: z.string().optional(),
+      /** One-line pitch and screenshot shown on the home page. */
+      tagline: z.string().optional(),
+      cover: z.string().optional(),
       publishDate: z.coerce.date(),
       projectType: z.string(),
       tags: z.array(z.string()),
